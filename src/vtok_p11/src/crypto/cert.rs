@@ -46,9 +46,9 @@ impl X509 {
     /// Get the certificate subject
     pub fn subject_name(&self) -> Result<Vec<u8>> {
         let name = unsafe { ffi::X509_get_subject_name(self.as_ptr()) };
-        let pder = std::ptr::null();
+        let mut pder = std::ptr::null();
         let mut pderlen: ffi::c_size_t = 0;
-        let rc = unsafe { ffi::X509_NAME_get0_der(name, &pder, &mut pderlen) };
+        let rc = unsafe { ffi::X509_NAME_get0_der(name, &mut pder, &mut pderlen) };
         if rc != 1 {
             return Err(Error::CertName);
         }
@@ -62,9 +62,9 @@ impl X509 {
     /// Get the certificate issuer
     pub fn issuer(&self) -> Result<Vec<u8>> {
         let issuer = unsafe { ffi::X509_get_issuer_name(self.as_ptr()) };
-        let pder = std::ptr::null();
+        let mut pder = std::ptr::null();
         let mut pderlen: ffi::c_size_t = 0;
-        let rc = unsafe { ffi::X509_NAME_get0_der(issuer, &pder, &mut pderlen) };
+        let rc = unsafe { ffi::X509_NAME_get0_der(issuer, &mut pder, &mut pderlen) };
         if rc != 1 {
             return Err(Error::CertIssuer);
         }
@@ -94,9 +94,9 @@ impl X509 {
         if rv != 1 {
             return Err(Error::CertDerEncode);
         }
-        let out_ptr = std::ptr::null();
+        let mut out_ptr = std::ptr::null();
         let mut out_ptr_len = 0;
-        let rv = unsafe { ffi::BIO_mem_contents(bio.as_ptr(), &out_ptr, &mut out_ptr_len) };
+        let rv = unsafe { ffi::BIO_mem_contents(bio.as_ptr(), &mut out_ptr, &mut out_ptr_len) };
         if rv != 1 {
             return Err(Error::CertDerEncode);
         }
