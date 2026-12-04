@@ -135,9 +135,8 @@ create_test_certs() {
     pushd $CERTS_DIR > /dev/null 2>&1
 
     # Create root CA
-    openssl req -new -newkey rsa:4096 -nodes -out ${root}.csr -keyout ${root}_key.pem -extensions v3_ca \
+    openssl req -x509 -new -newkey rsa:4096 -nodes -keyout ${root}_key.pem -out ${root}_cert.pem -days 180 -set_serial 01 -extensions v3_ca \
         -subj "/C=US/ST=Washington/L=Seattle/O=Certificate Testing/CN=${root}" > /dev/null 2>&1
-    openssl x509 -signkey ${root}_key.pem -days 180 -req -in ${root}.csr -set_serial 01 -out ${root}_cert.pem > /dev/null 2>&1
 
     # Create intermediate CA
     openssl req -new -newkey rsa:4096 -nodes -out ${inter}_01.csr -keyout ${inter}_01_key.pem \
